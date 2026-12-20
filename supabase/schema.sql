@@ -138,3 +138,10 @@ create policy "influence insert" on public.territory_influence for insert to ano
 drop policy if exists "influence update" on public.territory_influence;
 create policy "influence update" on public.territory_influence for update to anon, authenticated
   using (true) with check (points >= 0);
+
+-- Privilégios da Data API (RLS acima continua valendo)
+grant usage on schema public to anon, authenticated;
+grant select on public.teams, public.territories, public.players, public.workouts, public.territory_influence to anon, authenticated;
+grant insert on public.players, public.workouts, public.territory_influence to anon, authenticated;
+grant update on public.territory_influence to anon, authenticated;
+grant select on public.player_ranking, public.territory_owners to anon, authenticated;
