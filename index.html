@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="WarFit — conquiste territórios treinando em academias públicas e praças da cidade.">
+<title>WarFit — Domine as Praças</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">📍</span><div><strong>WAR<span>FIT</span></strong><small>Domine as praças</small></div></div>
+  <div id="modeBadge" class="mode-badge">Modo local</div>
+</header>
+
+<main id="app">
+  <!-- Cadastro -->
+  <section id="screen-onboarding" class="screen active">
+    <div class="hero">
+      <h1>Treine. Conquiste.<br><span>Defenda seu território.</span></h1>
+      <p>Academias públicas e praças de Candeias, Jaboatão e Recife viraram territórios. Sua equipe conquista treinando — com constância, não com exagero.</p>
+    </div>
+    <form id="onboardingForm" class="card">
+      <label>Seu apelido de jogador
+        <input id="nickname" maxlength="24" placeholder="Ex.: LuanFit" required autocomplete="nickname">
+      </label>
+      <fieldset>
+        <legend>Escolha sua equipe</legend>
+        <div id="teamChoices" class="team-choices"></div>
+      </fieldset>
+      <button class="btn primary big" type="submit">Entrar no WarFit</button>
+      <p class="hint" id="onboardingHint">Sem senha nesta versão de teste entre amigos. Seus dados ficam neste aparelho no modo local.</p>
+    </form>
+  </section>
+
+  <!-- Mapa -->
+  <section id="screen-map" class="screen">
+    <div class="screen-head">
+      <div><h2>Mapa de territórios</h2><p id="playerSummary" class="muted"></p></div>
+      <button id="gpsBtn" class="btn ghost">📍 Perto de mim</button>
+    </div>
+    <div id="alertBox" class="alert" hidden></div>
+    <div class="map-wrap" aria-label="Mapa esquemático dos territórios">
+      <div class="sea">OCEANO<br>ATLÂNTICO</div>
+      <div class="compass">N ↑</div>
+      <div id="mapPins"></div>
+      <div class="map-label recife">RECIFE</div>
+      <div class="map-label jaboatao">JABOATÃO</div>
+    </div>
+    <h3 class="section-title">Territórios reais</h3>
+    <div id="territoryList" class="territory-list"></div>
+  </section>
+
+  <!-- Território -->
+  <section id="screen-territory" class="screen">
+    <button class="btn ghost back" data-go="map">← Mapa</button>
+    <div id="territoryDetail"></div>
+  </section>
+
+  <!-- Treino -->
+  <section id="screen-workout" class="screen">
+    <div class="screen-head"><div><h2>Treino</h2><p class="muted" id="workoutWhere">Faça check-in num território para começar.</p></div></div>
+    <div class="card center">
+      <div id="timer" class="timer">00:00</div>
+      <p id="livePoints" class="live-points">0 pts neste treino</p>
+      <label class="field">Tipo de treino
+        <select id="workoutType">
+          <option>Musculação nos equipamentos</option><option>Caminhada</option><option>Corrida</option>
+          <option>Alongamento e mobilidade</option><option>Calistenia</option><option>Dança / aeróbica</option>
+          <option>Circuito funcional</option><option>Treino adaptado / baixo impacto</option>
+        </select>
+      </label>
+      <label class="switch-row"><input type="checkbox" id="fastMode"> Modo teste acelerado (1 segundo = 1 minuto)</label>
+      <div class="row">
+        <button id="startBtn" class="btn primary" disabled>Iniciar treino</button>
+        <button id="finishBtn" class="btn danger" disabled>Finalizar</button>
+      </div>
+      <p class="hint">Pontuação: check-in 10 pts + 10 pts a cada 10 min + missão do dia 20 pts. Tetos: 120 pts/território/dia e 200 pts/jogador/dia.</p>
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section id="screen-result" class="screen">
+    <div id="resultBox"></div>
+    <button class="btn primary big" data-go="map">Voltar ao mapa</button>
+  </section>
+
+  <!-- Missões -->
+  <section id="screen-missions" class="screen">
+    <div class="screen-head"><div><h2>Missões</h2><p class="muted">Constância vence exagero.</p></div></div>
+    <div id="missionList"></div>
+  </section>
+
+  <!-- Ranking -->
+  <section id="screen-ranking" class="screen">
+    <div class="screen-head"><div><h2>Ranking</h2><p class="muted">Temporada de 28 dias</p></div></div>
+    <h3 class="section-title">Equipes</h3><div id="teamRanking"></div>
+    <h3 class="section-title">Jogadores</h3><div id="playerRanking"></div>
+  </section>
+
+  <!-- Perfil -->
+  <section id="screen-profile" class="screen">
+    <div class="screen-head"><div><h2>Perfil</h2><p class="muted">Sua jornada no WarFit</p></div></div>
+    <div id="profileBox"></div>
+    <div class="card">
+      <h3>Instalar o WarFit</h3>
+      <p class="muted">No Android/Chrome: menu ⋮ → “Instalar aplicativo”. No iPhone/Safari: Compartilhar → “Adicionar à Tela de Início”.</p>
+      <button id="installBtn" class="btn ghost" hidden>Instalar agora</button>
+    </div>
+    <button id="resetBtn" class="btn danger ghost-danger">Apagar dados deste aparelho</button>
+  </section>
+</main>
+
+<nav id="bottomNav" class="bottom-nav" hidden>
+  <button data-go="map">🗺️<span>Mapa</span></button>
+  <button data-go="missions">🎯<span>Missões</span></button>
+  <button data-go="workout" class="nav-center">🏋️<span>Treinar</span></button>
+  <button data-go="ranking">🏆<span>Ranking</span></button>
+  <button data-go="profile">👤<span>Perfil</span></button>
+</nav>
+
+<div id="toast" class="toast" hidden></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
